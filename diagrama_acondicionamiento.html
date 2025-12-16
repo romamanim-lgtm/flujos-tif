@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama Lógico - Acondicionamiento</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2em;
+        }
+        
+        .header p {
+            margin: 5px 0;
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+        
+        .info-panel {
+            background: #f8f9fa;
+            padding: 25px;
+            border-bottom: 3px solid #e9ecef;
+        }
+        
+        .parameters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .param-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .param-card h3 {
+            margin: 0 0 8px 0;
+            color: #1e3c72;
+            font-size: 1.1em;
+        }
+        
+        .param-card p {
+            margin: 5px 0;
+            color: #495057;
+            font-size: 0.9em;
+        }
+        
+        .param-value {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .diagram-container {
+            padding: 30px;
+            background: white;
+            overflow-x: auto;
+        }
+        
+        .legend {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 2px solid #dee2e6;
+        }
+        
+        .legend h3 {
+            margin: 0 0 15px 0;
+            color: #1e3c72;
+        }
+        
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .color-decision { background: #ffd700; }
+        .color-process { background: #4169e1; }
+        .color-alarm { background: #ff4444; }
+        .color-success { background: #00c851; }
+        
+        .controls {
+            padding: 20px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .controls {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔬 Diagrama Lógico de Control - Etapa de Acondicionamiento</h1>
+            <p>Sistema de Lixiviación de Minerales Auríferos</p>
+            <p>Universidad Nacional de San Agustín - Ingeniería Metalúrgica</p>
+        </div>
+        
+        <div class="info-panel">
+            <h2 style="margin-top: 0; color: #1e3c72;">⚙️ Parámetros Críticos de Control</h2>
+            <div class="parameters">
+                <div class="param-card">
+                    <h3>📊 pH</h3>
+                    <p>Rango óptimo: <span class="param-value">10.5 - 11.5</span></p>
+                    <p>Reactivo: NaOH (Hidróxido de Sodio)</p>
+                    <p>Sensor: pH con ATC (Compensación Automática)</p>
+                </div>
+                
+                <div class="param-card">
+                    <h3>🌡️ Temperatura</h3>
+                    <p>Rango óptimo: <span class="param-value">25°C - 40°C</span></p>
+                    <p>Sensor: DS18B20 (actualizado a RTD industrial)</p>
+                    <p>Afecta cinética de disolución</p>
+                </div>
+                
+                <div class="param-card">
+                    <h3>📏 Nivel</h3>
+                    <p>Sensor: <span class="param-value">JSN-SR04T-3.0 Ultrasónico</span></p>
+                    <p>Previene rebalse y control de flujo</p>
+                    <p>Rango: 21 cm - 6 m</p>
+                </div>
+                
+                <div class="param-card">
+                    <h3>⚗️ % Sólidos</h3>
+                    <p>Rango: <span class="param-value">14% - 40%</span></p>
+                    <p>Control mediante densímetro</p>
+                    <p>Ajuste con agua o mineral</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="diagram-container">
+            <div class="legend">
+                <h3>📋 Leyenda del Diagrama</h3>
+                <div class="legend-grid">
+                    <div class="legend-item">
+                        <div class="legend-color color-decision"></div>
+                        <span>Decisión/Condicional</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color color-process"></div>
+                        <span>Proceso/Acción</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color color-alarm"></div>
+                        <span>Alarma/Emergencia</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color color-success"></div>
+                        <span>Éxito/Avance</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mermaid">
+flowchart TD
+    Start([🚀 INICIO - Tanque Acondicionador])
+    
+    %% Preparación inicial
+    Clean[✅ Verificar limpieza del tanque<br/>y EPP completo]
+    CheckSensors[🔍 Verificar calibración sensores:<br/>pH, Temperatura, Nivel]
+    
+    %% Llenado inicial
+    Fill[💧 Llenar tanque al 70%<br/>con agua fresca]
+    MeasureInitialPH[📊 Medir pH inicial]
+    PHInit{pH >= 9.5?}
+    AddCaO[⚠️ Agregar Cal CaO<br/>para alcalinizar]
+    
+    %% Adición de mineral
+    AddMineral[⛏️ Agregar mineral<br/>Homogenizar pulpa]
+    StartAgitation[🔄 Iniciar agitación<br/>Sistema de paletas]
+    
+    %% Adición de cianuro
+    AddNaCN[☠️ Agregar NaCN lentamente<br/>Solución 10-15%]
+    AgitateTime[⏱️ Agitación continua<br/>Tiempo: 60 minutos]
+    
+    %% Control de pH
+    ReadPH[📊 Leer pH<br/>Sensor con ATC]
+    CheckPH{pH en rango<br/>10.5 - 11.5?}
+    PHLow{pH < 10.5?}
+    PHHigh{pH > 11.5?}
+    
+    AddNaOH[⚡ Dosificar NaOH<br/>Bomba dosificadora]
+    WaitPH[⏳ Esperar 5 min<br/>Homogenización]
+    
+    AlarmHCN[🚨 ALARMA CRÍTICA<br/>Riesgo HCN<br/>pH bajo peligroso]
+    
+    CheckPHHigh[⚠️ pH muy alto<br/>Verificar sensor<br/>NO acidificar]
+    
+    %% Control de temperatura
+    ReadTemp[🌡️ Leer Temperatura<br/>Sensor DS18B20]
+    CheckTemp{Temp en rango<br/>25°C - 40°C?}
+    TempLow{T < 25°C?}
+    TempHigh{T > 40°C?}
+    
+    HeatSystem[🔥 Activar calentamiento<br/>Resistencia eléctrica]
+    CoolSystem[❄️ Activar enfriamiento<br/>Serpentín de agua]
+    WaitTemp[⏳ Esperar 10 min<br/>Estabilización térmica]
+    
+    AlarmTemp[⚠️ Alarma técnica<br/>Temperatura fuera de control]
+    
+    %% Control de nivel
+    ReadLevel[📏 Leer Nivel<br/>Sensor Ultrasónico JSN-SR04T]
+    CheckLevelMax{Nivel >= Máximo<br/>Seguro?}
+    CheckLevelMin{Nivel <= Mínimo<br/>Operativo?}
+    
+    CloseInlet[🚫 Cerrar válvula entrada<br/>Tanque dosificador]
+    AlarmOverflow[🚨 ALARMA<br/>Riesgo de rebalse]
+    
+    OpenInlet[✅ Abrir válvula entrada<br/>Permitir llenado]
+    AlarmLowLevel[⚠️ Nivel muy bajo<br/>Agregar pulpa]
+    
+    OpenOutlet[🔓 Abrir válvula salida<br/>Transferir a siguiente etapa]
+    
+    %% Control de sólidos
+    CheckSolids{% Sólidos<br/>14% - 40%?}
+    MeasureDensity[⚖️ Medir densidad pulpa<br/>Densímetro]
+    
+    SolidsLow{% < 14%?}
+    SolidsHigh{% > 40%?}
+    
+    AddWater[💧 Agregar agua<br/>Diluir pulpa]
+    AddMineral2[⛏️ Agregar mineral<br/>Aumentar densidad]
+    
+    %% Control integrado final
+    CheckAll{Todos los parámetros<br/>OK?<br/>pH✓ Temp✓ Nivel✓ Sólidos✓}
+    
+    Hold[⏸️ Mantener condiciones<br/>Monitoreo continuo]
+    
+    %% Transferencia
+    PassNext[✅ TRANSFERIR A<br/>ETAPA DE LIXIVIACIÓN<br/>Tanques agitadores]
+    
+    %% Emergencia
+    Emergency[🆘 EMERGENCIA<br/>Parada total]
+    StopAgit[⏹️ Detener agitación]
+    Neutralize[⚗️ Neutralizar con<br/>Hipoclorito NaClO]
+    Evacuate[🚨 Evacuar personal<br/>Activar protocolo]
+    
+    End([🏁 FIN - Sistema seguro])
+    
+    %% Flujo principal
+    Start --> Clean --> CheckSensors --> Fill
+    Fill --> MeasureInitialPH --> PHInit
+    
+    PHInit -- Sí --> AddMineral
+    PHInit -- No --> AddCaO --> MeasureInitialPH
+    
+    AddMineral --> StartAgitation --> AddNaCN
+    AddNaCN --> AgitateTime --> ReadPH
+    
+    %% Control de pH
+    ReadPH --> CheckPH
+    CheckPH -- Sí --> ReadTemp
+    CheckPH -- No --> PHLow
+    
+    PHLow -- Sí --> AddNaOH
+    PHLow -- No --> PHHigh
+    
+    AddNaOH --> WaitPH --> ReadPH
+    
+    PHHigh -- Sí --> CheckPHHigh
+    PHHigh -- No --> AlarmHCN --> Emergency
+    
+    CheckPHHigh --> ReadPH
+    
+    %% Control de temperatura
+    ReadTemp --> CheckTemp
+    CheckTemp -- Sí --> ReadLevel
+    CheckTemp -- No --> TempLow
+    
+    TempLow -- Sí --> HeatSystem
+    TempLow -- No --> TempHigh
+    
+    HeatSystem --> WaitTemp --> ReadTemp
+    
+    TempHigh -- Sí --> CoolSystem
+    TempHigh -- No --> AlarmTemp --> Hold
+    
+    CoolSystem --> WaitTemp
+    
+    %% Control de nivel
+    ReadLevel --> CheckLevelMax
+    CheckLevelMax -- Sí --> CloseInlet
+    CheckLevelMax -- No --> CheckLevelMin
+    
+    CloseInlet --> AlarmOverflow --> OpenOutlet
+    OpenOutlet --> ReadLevel
+    
+    CheckLevelMin -- Sí --> OpenInlet
+    CheckLevelMin -- No --> MeasureDensity
+    
+    OpenInlet --> AlarmLowLevel --> ReadLevel
+    
+    %% Control de sólidos
+    MeasureDensity --> CheckSolids
+    CheckSolids -- Sí --> CheckAll
+    CheckSolids -- No --> SolidsLow
+    
+    SolidsLow -- Sí --> AddMineral2
+    SolidsLow -- No --> SolidsHigh
+    
+    AddMineral2 --> StartAgitation
+    
+    SolidsHigh -- Sí --> AddWater
+    SolidsHigh -- No --> CheckAll
+    
+    AddWater --> StartAgitation
+    
+    %% Decisión final
+    CheckAll -- Sí --> PassNext
+    CheckAll -- No --> Hold --> ReadPH
+    
+    PassNext --> End
+    
+    %% Emergencia
+    Emergency --> StopAgit --> Neutralize --> Evacuate --> End
+    
+    %% Estilos
+    classDef startEnd fill:#00c851,stroke:#007e33,stroke-width:3px,color:#fff
+    classDef process fill:#4169e1,stroke:#1e3a8a,stroke-width:2px,color:#fff
+    classDef decision fill:#ffd700,stroke:#b8860b,stroke-width:2px,color:#000
+    classDef alarm fill:#ff4444,stroke:#cc0000,stroke-width:3px,color:#fff
+    classDef success fill:#00c851,stroke:#007e33,stroke-width:2px,color:#fff
+    
+    class Start,End startEnd
+    class Clean,CheckSensors,Fill,AddMineral,StartAgitation,AddNaCN,AgitateTime,ReadPH,ReadTemp,ReadLevel,MeasureDensity,AddNaOH,WaitPH,HeatSystem,CoolSystem,WaitTemp,CloseInlet,OpenInlet,OpenOutlet,AddWater,AddMineral2,Hold,AddCaO,MeasureInitialPH process
+    class CheckPH,PHLow,PHHigh,CheckTemp,TempLow,TempHigh,CheckLevelMax,CheckLevelMin,CheckSolids,SolidsLow,SolidsHigh,CheckAll,PHInit decision
+    class AlarmHCN,AlarmTemp,AlarmOverflow,AlarmLowLevel,Emergency,StopAgit,Neutralize,Evacuate alarm
+    class PassNext success
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir Diagrama</button>
+            <button class="btn btn-secondary" onclick="location.reload()">🔄 Recargar</button>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis',
+                nodeSpacing: 50,
+                rankSpacing: 80
+            }
+        });
+    </script>
+</body>
+</html>
